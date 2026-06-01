@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malkia Wigs — Premium Wigs & Installation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --deep:    #550000;
+      --rich:    #7a0000;
+      --mid:     #9b1a1a;
+      --warm:    #c04040;
+      --blush:   #e8a0a0;
+      --cream:   #fdf6f0;
+      --ivory:   #fff9f5;
+      --gold:    #c9a96e;
+      --text:    #2a1010;
+      --muted:   #7a5555;
+      --nav-h:   72px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--ivory);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(253, 246, 240, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(85,0,0,0.1);
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; font-weight: 600; letter-spacing: 0.04em;
+      color: var(--deep);
+      text-decoration: none;
+    }
+    .logo span { color: var(--gold); font-style: italic; }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none; font-weight: 500;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--deep); }
+    .nav-cta {
+      background: var(--deep); color: #fff;
+      padding: 0.65rem 1.6rem; border-radius: 2px;
+      font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+      font-weight: 500; text-decoration: none;
+      transition: background 0.25s;
+    }
+    .nav-cta:hover { background: var(--rich); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      padding-top: var(--nav-h);
+      display: flex; align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero-img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center 20%;
+      display: block;
+    }
+    /* layered overlay: dark vignette at bottom, subtle warm tint */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        linear-gradient(to top,  rgba(30,0,0,0.82) 0%, rgba(30,0,0,0.38) 45%, rgba(30,0,0,0.08) 100%),
+        linear-gradient(to right, rgba(85,0,0,0.18) 0%, transparent 60%);
+    }
+    .hero-left {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column;
+      max-width: 680px;
+      padding: 0 6rem 6rem;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: 1.6rem;
+    }
+    .hero-tag::before {
+      content: ''; width: 28px; height: 1px; background: var(--gold);
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 6vw, 6.5rem);
+      font-weight: 300; line-height: 1.05;
+      color: #fff; margin-bottom: 1.6rem;
+    }
+    .hero-title em {
+      font-style: italic; color: var(--blush);
+      display: block;
+    }
+    .hero-body {
+      font-size: 1rem; line-height: 1.8; color: rgba(255,255,255,0.65);
+      max-width: 420px; margin-bottom: 2.6rem;
+    }
+    .hero-actions { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: #fff; color: var(--deep);
+      padding: 1rem 2.4rem; border-radius: 2px;
+      font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+      font-weight: 600; text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--blush); transform: translateY(-1px); }
+    .btn-ghost {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+      font-weight: 500; text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.35);
+      padding-bottom: 2px;
+      transition: border-color 0.25s, color 0.25s;
+    }
+    .btn-ghost:hover { border-color: #fff; color: #fff; }
+
+    /* stats strip bottom-right */
+    .hero-stats-wrap {
+      position: absolute; bottom: 3.2rem; right: 5rem; z-index: 2;
+      display: flex; gap: 3rem;
+    }
+    .stat { color: #fff; text-align: right; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem; font-weight: 300; line-height: 1;
+      display: block;
+    }
+    .stat-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.5; }
+
+    /* spinning badge */
+    .hero-badge {
+      position: absolute; top: 2.8rem; right: 4rem; z-index: 2;
+      width: 96px; height: 96px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.25);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      animation: spin-slow 20s linear infinite;
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .badge-inner {
+      position: absolute; inset: 8px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.12);
+      animation: spin-slow 20s linear infinite reverse;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .badge-inner span:first-child { font-size: 1.2rem; font-weight: 600; }
+    .badge-inner span:last-child  { font-size: 0.52rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.65; }
+
+    /* ── MARQUEE ── */
+    .marquee-bar {
+      background: var(--deep); color: rgba(255,255,255,0.7);
+      padding: 0.9rem 0; overflow: hidden;
+    }
+    .marquee-track {
+      display: flex; gap: 0;
+      animation: marquee 22s linear infinite;
+      white-space: nowrap;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 0 2.4rem;
+    }
+    .marquee-dot { color: var(--gold); }
+
+    /* ── SERVICES ── */
+    .services {
+      padding: 8rem 6rem;
+      background: var(--cream);
+    }
+    .section-header { margin-bottom: 4rem; }
+    .section-tag {
+      font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--warm); font-weight: 500; margin-bottom: 0.8rem;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 300; color: var(--deep); line-height: 1.2;
+    }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    }
+    .service-card {
+      background: var(--ivory);
+      padding: 3rem 2.4rem;
+      position: relative; overflow: hidden;
+      cursor: pointer;
+      transition: background 0.35s;
+    }
+    .service-card:hover { background: var(--deep); }
+    .service-card:hover .service-num,
+    .service-card:hover .service-name,
+    .service-card:hover .service-desc,
+    .service-card:hover .service-price { color: rgba(255,255,255,0.9); }
+    .service-card:hover .service-arrow { color: var(--gold); opacity: 1; }
+    .service-card:hover .service-divider { background: rgba(255,255,255,0.2); }
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem; font-weight: 300;
+      color: rgba(85,0,0,0.08);
+      line-height: 1; margin-bottom: 1.5rem;
+      transition: color 0.35s;
+    }
+    .service-name {
+      font-size: 1.1rem; font-weight: 500; letter-spacing: 0.02em;
+      color: var(--deep); margin-bottom: 0.8rem;
+      transition: color 0.35s;
+    }
+    .service-divider {
+      width: 32px; height: 1px;
+      background: var(--blush); margin-bottom: 1rem;
+      transition: background 0.35s;
+    }
+    .service-desc {
+      font-size: 0.88rem; line-height: 1.7;
+      color: var(--muted); margin-bottom: 1.5rem;
+      transition: color 0.35s;
+    }
+    .service-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 300; color: var(--rich);
+      transition: color 0.35s;
+    }
+    .service-arrow {
+      position: absolute; bottom: 2.4rem; right: 2.4rem;
+      font-size: 1.2rem; color: var(--blush);
+      opacity: 0.5; transition: color 0.35s, opacity 0.35s;
+    }
+
+    /* ── GALLERY ── */
+    .gallery { padding: 8rem 6rem; background: var(--ivory); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 260px 260px;
+      gap: 4px; margin-top: 3rem;
+    }
+    .gallery-item {
+      overflow: hidden; position: relative;
+      background: var(--deep);
+    }
+    .gallery-item:first-child { grid-row: 1 / 3; }
+    .gallery-img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+      display: block;
+      position: absolute; inset: 0;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover .gallery-img { transform: scale(1.04); }
+    .gallery-label {
+      position: absolute; bottom: 1rem; left: 1rem;
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* ── BOOKING ── */
+    .booking {
+      padding: 8rem 6rem;
+      background: var(--deep);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    }
+    .booking-left { color: #fff; }
+    .booking-left .section-tag { color: var(--gold); }
+    .booking-left .section-title { color: #fff; margin-bottom: 1.5rem; }
+    .booking-body {
+      font-size: 0.95rem; line-height: 1.8;
+      color: rgba(255,255,255,0.6); margin-bottom: 2.5rem;
+    }
+    .booking-feature {
+      display: flex; align-items: flex-start; gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .feat-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0; margin-top: 2px;
+    }
+    .feat-text { font-size: 0.88rem; color: rgba(255,255,255,0.7); line-height: 1.6; }
+    .feat-text strong { color: #fff; display: block; margin-bottom: 2px; }
+    .booking-right {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px; padding: 3rem;
+    }
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; font-weight: 300;
+      color: #fff; margin-bottom: 2rem;
+    }
+    .form-group { margin-bottom: 1.4rem; }
+    .form-group label {
+      display: block; font-size: 0.75rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.5); margin-bottom: 0.5rem;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%; background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 2px; padding: 0.85rem 1rem;
+      color: #fff; font-family: 'Jost', sans-serif;
+      font-size: 0.9rem; outline: none;
+      transition: border-color 0.25s;
+     
+    }
+    .form-group input::placeholder { color: rgba(255,255,255,0.25); }
+    .form-group input:focus,
+    .form-group select:focus { border-color: var(--gold); }
+    .form-group select option { background: var(--deep); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-book {
+      width: 100%; background: var(--gold); color: var(--deep);
+      border: none; padding: 1rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.82rem; letter-spacing: 0.12em;
+      text-transform: uppercase; font-weight: 600;
+      cursor: pointer; border-radius: 2px;
+      margin-top: 0.5rem;
+      transition: background 0.25s;
+    }
+    .btn-book:hover { background: #d4b87e; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1a0000; color: rgba(255,255,255,0.5);
+      padding: 4rem 6rem 2rem;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      margin-bottom: 2rem;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 600; color: #fff;
+      margin-bottom: 1rem; text-decoration: none; display: block;
+    }
+    .footer-logo span { color: var(--gold); font-style: italic; }
+    .footer-desc { font-size: 0.85rem; line-height: 1.7; max-width: 260px; }
+    .footer-col h4 {
+      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255,255,255,0.3); margin-bottom: 1.2rem;
+    }
+    .footer-col a {
+      display: block; color: rgba(255,255,255,0.55);
+      text-decoration: none; font-size: 0.88rem;
+      margin-bottom: 0.7rem; transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem;
+    }
+    .social-links { display: flex; gap: 1rem; }
+    .social-links a {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.8rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .social-links a:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0; transform: translateY(28px);
+      animation: fadeUp 0.7s ease forwards;
+    }
+    .fade-up:nth-child(1) { animation-delay: 0.1s; }
+    .fade-up:nth-child(2) { animation-delay: 0.25s; }
+    .fade-up:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+      display: flex; align-items: center; gap: 0.65rem;
+      text-decoration: none;
+      filter: drop-shadow(0 4px 16px rgba(0,0,0,0.22));
+      animation: wa-bounce 2.8s ease-in-out infinite;
+    }
+    @keyframes wa-bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .wa-bubble {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #25D366;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.25s, transform 0.25s;
+    }
+    .wa-float:hover .wa-bubble {
+      background: #1ebe5d;
+      transform: scale(1.1);
+      animation: none;
+    }
+    .wa-bubble svg { width: 30px; height: 30px; fill: #fff; }
+    .wa-tooltip {
+      background: #fff;
+      color: var(--deep);
+      font-size: 0.78rem; letter-spacing: 0.06em;
+      font-weight: 500; padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+      white-space: nowrap;
+      opacity: 0; transform: translateX(6px);
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+    }
+    .wa-float:hover .wa-tooltip { opacity: 1; transform: translateX(0); }
+    /* ── HAMBURGER ── */
+    .hamburger {
+      display: none;
+      flex-direction: column; justify-content: center; gap: 5px;
+      width: 36px; height: 36px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+      z-index: 200;
+    }
+    .hamburger span {
+      display: block; height: 1.5px; width: 100%;
+      background: var(--deep);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      transform-origin: center;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .nav-cta-mobile { display: none; }
+
+    /* ── MOBILE OVERLAY ── */
+    .nav-overlay {
+      display: none;
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(42,16,16,0.35);
+      backdrop-filter: blur(2px);
+    }
+    .nav-overlay.visible { display: block; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      :root { --nav-h: 62px; }
+      nav { padding: 1rem 1.6rem; }
+
+      .hamburger { display: flex; }
+      .nav-cta-desktop { display: none; }
+      .nav-cta-mobile { display: block; }
+
+      .nav-links {
+        position: fixed; top: 0; right: 0;
+        height: 100vh; width: min(320px, 80vw);
+        background: var(--ivory);
+        flex-direction: column; gap: 0;
+        padding: 5rem 2.4rem 2.4rem;
+        transform: translateX(100%);
+        transition: transform 0.38s cubic-bezier(0.4,0,0.2,1);
+        z-index: 150; box-shadow: -8px 0 40px rgba(85,0,0,0.12);
+        list-style: none;
+      }
+      .nav-links.open { transform: translateX(0); }
+
+      .nav-links li { border-bottom: 1px solid rgba(85,0,0,0.07); }
+      .nav-links li:last-child { border-bottom: none; margin-top: 1.2rem; }
+
+      .nav-links a {
+        display: block; padding: 1rem 0;
+        font-size: 0.9rem; letter-spacing: 0.14em;
+        color: var(--deep);
+      }
+      .nav-cta-mobile a {
+        display: inline-block;
+        background: var(--deep); color: #fff !important;
+        padding: 0.75rem 1.8rem; border-radius: 2px;
+        font-size: 0.8rem; letter-spacing: 0.12em;
+        text-transform: uppercase; font-weight: 500;
+      }
+
+      /* Hero */
+      .hero { min-height: 100svh; align-items: flex-end; margin-top: 5rem; }
+      .hero-left { padding: 0 1.8rem 5rem; max-width: 100%; }
+      .hero-stats-wrap { bottom: 1.8rem; right: 1.8rem; gap: 1.6rem; }
+      .stat-num { font-size: 2rem; }
+      .hero-badge { top: 1.4rem; right: 1.4rem; width: 72px; height: 72px; }
+      .badge-inner span:first-child { font-size: 1rem; }
+      
+
+      /* Services */
+      .services { padding: 4rem 1.6rem; }
+      .services-grid { grid-template-columns: 1fr; gap: 2px; }
+
+      /* Gallery */
+      .gallery { padding: 4rem 1.6rem; }
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 180px 180px 180px;
+      }
+      .gallery-item:first-child { grid-row: auto; grid-column: 1 / 3; }
+
+      /* Booking */
+      .booking {
+        grid-template-columns: 1fr;
+        gap: 3rem; padding: 4rem 1.6rem;
+      }
+      .form-row { grid-template-columns: 1fr; }
+
+      /* Footer */
+      footer { padding: 3rem 1.6rem 2rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+
+    @media (max-width: 520px) {
+      .hero-title { font-size: clamp(2.4rem, 9vw, 3.2rem); }
+      .hero-stats-wrap { gap: 1rem; }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(5, 220px);
+      }
+      .gallery-item:first-child { grid-column: auto; }
+      .footer-top { grid-template-columns: 1fr; }
+      .booking-right { padding: 1.8rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="main-nav">
+    <a class="logo" href="#">Malkia<span>Wigs</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#" onclick="closeMenu()">Shop</a></li>
+      <li><a href="#" onclick="closeMenu()">Services</a></li>
+      <li><a href="#" onclick="closeMenu()">Gallery</a></li>
+      <li><a href="#" onclick="closeMenu()">About</a></li>
+      <li class="nav-cta-mobile"><a href="#booking" onclick="closeMenu()">Book Now</a></li>
+    </ul>
+    <a href="#booking" class="nav-cta nav-cta-desktop">Book Now</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="nav-overlay" id="nav-overlay" onclick="closeMenu()"></div>
+  <section class="hero">
+    <img class="hero-img" src="images/hero.png" alt="Wigs hero model" />
+    <div class="hero-left">
+      <div class="hero-tag fade-up">Premium Wig Studio</div>
+      <h1 class="hero-title fade-up">
+        Crown Yourself
+        <em>with Confidence</em>
+      </h1>
+      <div class="hero-actions fade-up">
+        <a href="#" class="btn-primary">Shop Wigs</a>
+        <a href="#booking" class="btn-ghost">Book Installation →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span class="marquee-item">Lace Front Wigs <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Full Lace Units <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Wig Installation <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Custom Orders <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Wig Maintenance <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Human Hair <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Synthetic Units <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Lace Front Wigs <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Full Lace Units <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Wig Installation <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Custom Orders <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Wig Maintenance <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Human Hair <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Synthetic Units <span class="marquee-dot">✦</span></span>
+    </div>
+  </div>
+   <!-- GALLERY -->
+  <section class="gallery">
+    <div class="section-header">
+      <span class="section-tag">Our Work</span>
+      <h2 class="section-title">Results That Speak<br>for Themselves</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img class="gallery-img" src="images/two.jpeg" alt="Lace Front Natural Wave" />
+        <div class="gallery-label">Lace Front · Natural Wave</div>
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="images/four.jpeg" alt="Body Wave" />
+        <div class="gallery-label">Body Wave</div>
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="images/one.jpeg" alt="Straight Unit" />
+        <div class="gallery-label">Straight Unit</div>
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="images/five.webp" alt="Curly Lace" />
+        <div class="gallery-label">Curly Lace</div>
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="images/three.jpg" alt="Custom Color" />
+        <div class="gallery-label">Custom Color</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SERVICES -->
+  <section class="services">
+    <div class="section-header">
+      <span class="section-tag">What We Offer</span>
+      <h2 class="section-title">Services Tailored<br>Just for You</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-name">Wig Installation</div>
+        <div class="service-divider"></div>
+        <p class="service-desc">Professional glue-down or glueless installation with a natural hairline finish and custom baby hairs.</p>
+        <div class="service-price">From $60</div>
+        <span class="service-arrow">→</span>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <div class="service-name">Custom Wig Units</div>
+        <div class="service-divider"></div>
+        <p class="service-desc">Bespoke wigs crafted to your hair texture, length, and density preferences using premium hair.</p>
+        <div class="service-price">From $150</div>
+        <span class="service-arrow">→</span>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-name">Wig Styling</div>
+        <div class="service-divider"></div>
+        <p class="service-desc">Cutting, coloring, curling, or straightening your existing wig to refresh the look.</p>
+        <div class="service-price">From $40</div>
+        <span class="service-arrow">→</span>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <div class="service-name">Wig Repair</div>
+        <div class="service-divider"></div>
+        <p class="service-desc">Lace replacements, shedding treatment, and deep conditioning to restore your unit's life.</p>
+        <div class="service-price">From $35</div>
+        <span class="service-arrow">→</span>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <div class="service-name">Ready-to-Wear Shop</div>
+        <div class="service-divider"></div>
+        <p class="service-desc">Browse our curated collection of pre-styled lace fronts and full lace units ready to ship.</p>
+        <div class="service-price">From $80</div>
+        <span class="service-arrow">→</span>
+      </div>
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <div class="service-name">Wig Care Kit</div>
+        <div class="service-divider"></div>
+        <p class="service-desc">Everything you need to maintain your wig at home — shampoo, conditioner, adhesive & tools.</p>
+        <div class="service-price">From $25</div>
+        <span class="service-arrow">→</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="booking" id="booking">
+    <div class="booking-left">
+      <span class="section-tag">Appointments</span>
+      <h2 class="section-title">Book Your<br>Installation</h2>
+      <p class="booking-body">Secure your spot with our certified stylists. We offer flexible scheduling to fit your lifestyle.</p>
+      <div class="booking-feature">
+        <div class="feat-icon">📍</div>
+        <div class="feat-text">
+          <strong>In-Studio</strong>
+          Nairobi CBD · Mon–Sat, 8am–7pm
+        </div>
+      </div>
+      <div class="booking-feature">
+        <div class="feat-icon">🏠</div>
+        <div class="feat-text">
+          <strong>Home Service</strong>
+          Available within Nairobi (+$15 travel fee)
+        </div>
+      </div>
+      <div class="booking-feature">
+        <div class="feat-icon">✨</div>
+        <div class="feat-text">
+          <strong>Free Consultation</strong>
+          15-min call before your appointment
+        </div>
+      </div>
+    </div>
+    <div class="booking-right">
+      <div class="form-title">Request a Booking</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Amara" />
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Wanjiku" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp</label>
+        <input type="tel" placeholder="+254 7XX XXX XXX" />
+      </div>
+      <div class="form-group">
+        <label>Service</label>
+        <select>
+          <option>Wig Installation</option>
+          <option>Custom Wig Unit</option>
+          <option>Wig Styling</option>
+          <option>Wig Repair</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date" />
+        </div>
+        <div class="form-group">
+          <label>Preferred Time</label>
+          <select>
+            <option>Morning (8–12pm)</option>
+            <option>Afternoon (12–4pm)</option>
+            <option>Evening (4–7pm)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-book">Request Appointment</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <a class="footer-logo" href="#">Malkia<span>Wigs</span></a>
+        <p class="footer-desc">Premium wigs & professional installation services in Nairobi. Confidence starts at the crown.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#">Lace Fronts</a>
+        <a href="#">Full Lace Wigs</a>
+        <a href="#">Synthetic Wigs</a>
+        <a href="#">Accessories</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#">Installation</a>
+        <a href="#">Custom Orders</a>
+        <a href="#">Wig Styling</a>
+        <a href="#">Repairs</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#">WhatsApp Us</a>
+        <a href="#">Instagram</a>
+        <a href="#">info@Malkiawigs.com</a>
+        <a href="#">Nairobi, Kenya</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MalkiaWigs. All rights reserved.</span>
+      <div class="social-links">
+        <a href="#">ig</a>
+        <a href="#">fb</a>
+        <a href="#">wa</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <a class="wa-float" href="https://wa.me/254758814018" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <span class="wa-tooltip">Chat with us</span>
+    <div class="wa-bubble">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+    </div>
+  </a>
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById('nav-links');
+      const btn = document.getElementById('hamburger');
+      const overlay = document.getElementById('nav-overlay');
+      const open = nav.classList.toggle('open');
+      btn.classList.toggle('open', open);
+      overlay.classList.toggle('visible', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    function closeMenu() {
+      document.getElementById('nav-links').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('open');
+      document.getElementById('nav-overlay').classList.remove('visible');
+      document.body.style.overflow = '';
+    }
+  </script>
+</body>
+</html>
